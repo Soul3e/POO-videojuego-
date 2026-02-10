@@ -1,0 +1,88 @@
+[gd_scene load_steps=4 format=3 uid="uid://1k1xj8nqh403"]
+
+[ext_resource type="Script" uid="uid://b5ghgc7e2pq06" path="res://Escenes/Scripts/historia.gd" id="1_8nqbc"]
+[ext_resource type="Texture2D" uid="uid://bdirgheimu4jq" path="res://Images/pergaminohistoria.jpg" id="3_51h84"]
+[ext_resource type="AudioStream" uid="uid://d10ra3m3d64ht" path="res://sonidos/musicahistoria.mp3" id="4_eik36"]
+
+[node name="Historia" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8nqbc")
+
+[node name="ColorRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_51h84")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 308.0
+offset_top = 131.0
+offset_right = 1112.0
+offset_bottom = 787.0
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 30
+text = "                                "
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Label"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -89.0
+offset_top = -137.0
+offset_right = 728.0
+offset_bottom = 525.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 28
+text = "Un anciano mago, guardián de los ecosistemas terrestres, ha comenzado a perder el hilo de sus recuerdos. Debido a su avanzada edad, la sabiduría ancestral para preservar la fauna y restaurar la flora se ha vuelto borrosa en su mente. Sin estos recuerdos, el bosque ha dejado de florecer y la tierra comienza a perder su vitalidad.
+
+Para restaurar el equilibrio, el mago necesita a un aprendiz con una memoria clara. Él posee el Mazo de la Biodiversidad, un conjunto de cartas mágicas que guardan la esencia de cada planta , pero están selladas bajo un encantamiento de protección para que nadie las use mal.
+
+Tu misión es encontrar los pares que conectan a la naturaleza. Al romper el encantamiento de cada par, el mago recuperará un fragmento de su memoria, permitiéndole conjurar de nuevo el hechizo final que devolverá la vida, el verdor y el refugio a todos los seres del bosque."
+autowrap_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -573.0
+offset_top = -320.0
+offset_right = -379.0
+offset_bottom = -241.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="Back" type="Button" parent="VBoxContainer2"]
+z_index = 2
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+text = "Atras"
+
+[node name="Musicahistoria" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_eik36")
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="VBoxContainer2/Back" to="." method="_on_back_pressed"]

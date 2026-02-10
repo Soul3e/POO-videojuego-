@@ -1,0 +1,62 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwrx7nfuu5n1k"]
+
+[ext_resource type="Script" uid="uid://o4pr87s6tafn" path="res://Escenes/Scripts/puntaje.gd" id="1_1wwvg"]
+
+[node name="Puntaje" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_1wwvg")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1237.0
+offset_bottom = 682.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label_Titulo" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -95.25
+offset_right = 95.25
+offset_bottom = 78.5
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 81
+text = "Puntaje"
+
+[node name="Label_PuntajeFinal" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -94.5
+offset_top = 201.0
+offset_right = 96.0
+offset_bottom = 288.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 63
+
+[node name="Button_Menu" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -170.5
+offset_top = -189.0
+offset_right = 178.5
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "Volver al Menu"
+
+[connection signal="pressed" from="Panel/Button_Menu" to="." method="_on_button_menu_pressed"]

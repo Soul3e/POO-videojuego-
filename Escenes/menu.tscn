@@ -1,0 +1,95 @@
+[gd_scene load_steps=4 format=3 uid="uid://dxlerbissrkpq"]
+
+[ext_resource type="Script" uid="uid://ckq4xt3sgtn4w" path="res://Escenes/Scripts/Menu_Scritp.gd" id="1_7c6bd"]
+[ext_resource type="Texture2D" uid="uid://ugclwj7dy6p1" path="res://Images/inicio fondo.jpeg" id="1_ndcg1"]
+[ext_resource type="AudioStream" uid="uid://dwkgc2swi4mt4" path="res://sonidos/menu.mp3" id="3_s3shl"]
+
+[node name="Menu" type="Control"]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7c6bd")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.36619285, 0.40488604, 0.2795173, 1)
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ndcg1")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -279.0
+offset_top = -112.0
+offset_right = 279.0
+offset_bottom = 157.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="Play" type="Button" parent="ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Jugar"
+
+[node name="Historia" type="Button" parent="ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Historia"
+
+[node name="Volver" type="Button" parent="ColorRect/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Volver
+"
+
+[node name="Menu" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_s3shl")
+volume_db = -28.419
+autoplay = true
+parameters/looping = true
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -297.0
+offset_top = -305.0
+offset_right = 281.0
+offset_bottom = -194.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.7331368, 0.33974814, 0.37894627, 1)
+theme_override_colors/font_shadow_color = Color(0.9480018, 0.98256665, 0.97853, 0)
+theme_override_colors/font_outline_color = Color(0.7396517, 0.5318202, 0.8269543, 1)
+theme_override_font_sizes/font_size = 80
+text = "𝕸𝖊𝖒𝖊𝖓𝖙𝖔 𝕮𝖆𝖗𝖉𝖘"
+
+[connection signal="pressed" from="ColorRect/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/Historia" to="." method="_on_historia_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/Volver" to="." method="_on_salir_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/Volver" to="." method="_on_volver_pressed"]

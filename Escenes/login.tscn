@@ -1,0 +1,104 @@
+[gd_scene load_steps=4 format=3 uid="uid://dtj1jqwg4hrmx"]
+
+[ext_resource type="Script" uid="uid://b45elhej0sisg" path="res://Escenes/Scripts/login.gd" id="1_wuq2c"]
+[ext_resource type="Texture2D" uid="uid://b5oedts00mywh" path="res://Images/login fondo.jpg" id="2_el3g2"]
+[ext_resource type="AudioStream" uid="uid://bjro211gmdhy5" path="res://sonidos/Golden Brown.mp3" id="3_el3g2"]
+
+[node name="Login" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wuq2c")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -53.0
+offset_right = 3.0
+offset_bottom = 251.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_el3g2")
+stretch_mode = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -231.0
+offset_top = -46.0
+offset_right = 273.0
+offset_bottom = 238.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 11
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.16929409, 0.25281245, 0.28038013, 1)
+theme_override_font_sizes/font_size = 42
+text = "ENTRADA AL BOSQUE"
+
+[node name="UsuarioInput" type="LineEdit" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="passwordInput" type="LineEdit" parent="VBoxContainer"]
+layout_mode = 2
+secret = true
+
+[node name="LabelError" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Identificate ante el mago "
+
+[node name="BotonEntrar" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "ENTRAR"
+
+[node name="Salir" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Salir"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 367.0
+offset_right = 408.0
+offset_bottom = 426.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8879288, 0.89105827, 0.9816169, 1)
+theme_override_font_sizes/font_size = 42
+text = "Usuario"
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 408.0
+offset_right = 402.0
+offset_bottom = 467.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8879288, 0.89105827, 0.9816169, 1)
+theme_override_font_sizes/font_size = 42
+text = "Contraseña"
+
+[node name="GoldenBrown" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_el3g2")
+volume_db = -26.235
+autoplay = true
+
+[connection signal="pressed" from="VBoxContainer/BotonEntrar" to="." method="_on_boton_entrar_pressed"]
+[connection signal="pressed" from="VBoxContainer/Salir" to="." method="_on_salir_pressed"]
+[connection signal="pressed" from="VBoxContainer/Salir" to="." method="_on_boton_entrar_pressed"]
